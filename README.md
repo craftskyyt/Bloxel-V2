@@ -8,7 +8,7 @@ Original game by Toby fox's UNDERTALE/DELTARUNE
 - C - open inventory
 - Esc - Pause game
 - Z - Interact
-- X - Interact 2
+- X - Cancel
 
 ![Credits](CreDits-12-15-2026.png)
 
