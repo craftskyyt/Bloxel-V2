@@ -4,7 +4,7 @@ Original game by Toby fox's UNDERTALE/DELTARUNE
 
 ![Bloxel Beta](blOxel-BETA-12-15-2026.png)  
 
-## Controls
+## ![Controls] (ContRols-12-15-2026.png)
 - Use arrow keys to move
 - Shift to sprint
 - C - open inventory
