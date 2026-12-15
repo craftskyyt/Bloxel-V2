@@ -6,14 +6,13 @@ if (variable_global_exists("paused") && global.paused)
 }
 
 // Movement / control
+var up_key = key_up()
+var down_key = key_down()
+var left_key = key_left()
+var right_key = key_right()
 
-var up_key = keyboard_check(vk_up)
-var down_key = keyboard_check(vk_down)
-var left_key = keyboard_check(vk_left)
-var right_key = keyboard_check(vk_right)
-
-// really movement now
-if (keyboard_check(vk_shift) ){
+// run / walk
+if (key_sprint()){
 	move_spd = run_spd
 } else{
 	move_spd = walk_spd
@@ -23,17 +22,11 @@ xspd = (right_key - left_key) * move_spd
 yspd = (down_key - up_key) * move_spd
 
 // collisions
-
 if(place_meeting(x + xspd, y, obj_collider)){
-	
 	xspd = 0
-	
 }
-
 if(place_meeting(x, y + yspd, obj_collider)){
-	
 	yspd = 0
-	
 }
 
 x += xspd
@@ -65,7 +58,6 @@ x = round(x);
 y = round(y);
 
 // keep track of facing direction
-
 if (sprite_index == spr_charewd){
 	facing_direction = 2
 }

@@ -1,29 +1,29 @@
 // playtime counter (stops while any menu is open)
 if (!global.paused) global.playtime += delta_time / 1000000;
 
-var _up      = keyboard_check_pressed(vk_up);
-var _down    = keyboard_check_pressed(vk_down);
-var _confirm = keyboard_check_pressed(vk_enter) || keyboard_check_pressed(ord("Z"));
-var _cancel  = keyboard_check_pressed(ord("X"));
+var _up      = key_up_pressed();
+var _down    = key_down_pressed();
+var _confirm = key_select_pressed();
+var _cancel  = key_cancel_pressed();
 
 // open / close with Esc (not while the save GUI is open)
-if (keyboard_check_pressed(vk_escape) && !global.save_open)
+if (key_pause_pressed() && !global.save_open)
 {
-    menu_open = !menu_open;
-    selected = 0;
-    message = "";
+	menu_open = !menu_open;
+	selected = 0;
+	message = "";
 
-    if (menu_open)
-    {
-        audio_play_sound(snd_power, 1, false);
-        global.paused = true;
-    }
-    else
-    {
-        audio_play_sound(snd_select, 1, false);
-        global.paused = false;
-    }
-    exit;
+	if (menu_open)
+	{
+		audio_play_sound(snd_power, 1, false);
+		global.paused = true;
+	}
+	else
+	{
+		audio_play_sound(snd_select, 1, false);
+		global.paused = false;
+	}
+	exit;
 }
 
 if (!menu_open) exit;
@@ -31,67 +31,67 @@ if (!menu_open) exit;
 // dismiss message
 if (message != "")
 {
-    if (_confirm || _cancel)
-    {
-        audio_play_sound(snd_select, 1, false);
-        message = "";
-    }
-    exit;
+	if (_confirm || _cancel)
+	{
+		audio_play_sound(snd_select, 1, false);
+		message = "";
+	}
+	exit;
 }
 
 // navigation
 var _n = array_length(options);
 if (_up)
 {
-    selected = (selected - 1 + _n) mod _n;
-    audio_play_sound(snd_guimove, 1, false);
+	selected = (selected - 1 + _n) mod _n;
+	audio_play_sound(snd_guimove, 1, false);
 }
 if (_down)
 {
-    selected = (selected + 1) mod _n;
-    audio_play_sound(snd_guimove, 1, false);
+	selected = (selected + 1) mod _n;
+	audio_play_sound(snd_guimove, 1, false);
 }
 
 if (_cancel)
 {
-    audio_play_sound(snd_select, 1, false);
-    menu_open = false;
-    global.paused = false;
+	audio_play_sound(snd_select, 1, false);
+	menu_open = false;
+	global.paused = false;
 }
 else if (_confirm)
 {
-    audio_play_sound(snd_select, 1, false);
+	audio_play_sound(snd_select, 1, false);
 
-    if (selected == 0) // LOAD SAVE
-    {
-        ini_open("bloxel.ini");
-        if (ini_section_exists("Save1"))
-        {
-            global.load_x = ini_read_real("Save1", "x", 0);
-            global.load_y = ini_read_real("Save1", "y", 0);
-            global.load_facing = ini_read_real("Save1", "facing", 0);
-            global.playtime = ini_read_real("Save1", "time", 0);
-            global.load_pending = true;
-            var _room = ini_read_real("Save1", "room", room);
-            ini_close();
+	if (selected == 0) // LOAD SAVE
+	{
+		ini_open("bloxel.ini");
+		if (ini_section_exists("Save1"))
+		{
+			global.load_x = ini_read_real("Save1", "x", 0);
+			global.load_y = ini_read_real("Save1", "y", 0);
+			global.load_facing = ini_read_real("Save1", "facing", 0);
+			global.playtime = ini_read_real("Save1", "time", 0);
+			global.load_pending = true;
+			var _room = ini_read_real("Save1", "room", room);
+			ini_close();
 
-            menu_open = false;
-            global.paused = false;
-            room_goto(_room);
-        }
-        else
-        {
-            ini_close();
-            message = "No save found!";
-        }
-    }
-    else if (selected == 1) // RESUME
-    {
-        menu_open = false;
-        global.paused = false;
-    }
-    else if (selected == 2) // EXIT
-    {
-        game_end();
-    }
+			menu_open = false;
+			global.paused = false;
+			room_goto(_room);
+		}
+		else
+		{
+			ini_close();
+			message = "No save found!";
+		}
+	}
+	else if (selected == 1) // RESUME
+	{
+		menu_open = false;
+		global.paused = false;
+	}
+	else if (selected == 2) // EXIT
+	{
+		game_end();
+	}
 }

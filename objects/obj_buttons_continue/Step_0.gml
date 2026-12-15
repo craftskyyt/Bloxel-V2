@@ -17,8 +17,25 @@ if (sliding)
 	exit;
 }
 
+// ---- navigation ----
+if (key_up_pressed() && !started)
+{
+	if (image_index != 0) image_index += -1;
+	else image_index = 4;
+
+	audio_play_sound(snd_guimove, 1, false);
+}
+
+if (key_down_pressed() && !started)
+{
+	if (image_index != 4) image_index += 1;
+	else image_index = 0;
+
+	audio_play_sound(snd_guimove, 1, false);
+}
+
 // ---- input ----
-if (keyboard_check_pressed(ord("Z")) && !started)
+if (key_select_pressed() && !started)
 {
 	// ---- Continue ----
 	if (image_index == 0)
@@ -26,7 +43,6 @@ if (keyboard_check_pressed(ord("Z")) && !started)
 		started = true;
 		audio_play_sound(snd_select, 1, false);
 
-		// the player is positioned by obj_player's Room Start event
 		global.load_x = global.start_x;
 		global.load_y = global.start_y;
 		global.load_facing = global.start_facing;
@@ -34,7 +50,6 @@ if (keyboard_check_pressed(ord("Z")) && !started)
 
 		global.new_game = false;
 
-		// fade to black, then go to the game
 		if (!instance_exists(obj_transition)) instance_create_layer(0, 0, "Instances", obj_transition);
 
 		with (obj_transition)
@@ -44,9 +59,7 @@ if (keyboard_check_pressed(ord("Z")) && !started)
 			state = 1;
 		}
 	}
-
-	// ---- Reset: delete the save and go back to the New Game title ----
-	else if (image_index == 1)
+	else if (image_index == 1) // Reset
 	{
 		started = true;
 		audio_play_sound(snd_select, 1, false);
@@ -60,7 +73,6 @@ if (keyboard_check_pressed(ord("Z")) && !started)
 		global.playtime = 0;
 		global.has_save = false;
 
-		// rm_title's Creation Code runs again, finds no save and creates obj_buttons
 		room_restart();
 	}
 }

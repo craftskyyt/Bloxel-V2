@@ -1,3 +1,5 @@
+if (!instance_exists(obj_controller)) instance_create_depth(0, 0, 0, obj_controller);
+
 // variables (defaults for a new game)
 global.start_room = rm_underground
 global.start_x = 340
@@ -8,6 +10,16 @@ global.playtime = 0
 global.new_game = false
 global.title_buttons = false
 global.has_save = false
+
+// control defaults (WASD is primary, Arrow Keys always work too)
+global.upbutton     = ord("W")
+global.downbutton   = ord("S")
+global.leftbutton   = ord("A")
+global.rightbutton  = ord("D")
+global.selectbutton = ord("Z")
+global.cancelbutton = ord("X")
+global.sprintbutton = vk_shift
+global.cmenubutton = ord("C")
 
 // if a save exists, read it
 if (file_exists("bloxel.ini"))
