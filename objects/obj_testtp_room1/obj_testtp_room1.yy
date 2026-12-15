@@ -8,8 +8,8 @@
   "name":"obj_testtp_room1",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"FunctionObj",
+    "path":"folders/Objects/FunctionObj.yy",
   },
   "parentObjectId":null,
   "persistent":false,

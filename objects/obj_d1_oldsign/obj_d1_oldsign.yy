@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"CollusionMask",
-    "path":"sprites/CollusionMask/CollusionMask.yy",
+    "name":"DialougeMask",
+    "path":"sprites/DialougeMask/DialougeMask.yy",
   },
   "spriteMaskId":null,
   "visible":false,

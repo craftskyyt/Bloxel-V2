@@ -6,7 +6,8 @@ if (key_select_pressed() && !global.paused && !talked)
 {
 talked = true;
 dialogue_start([
-{ text: "* This door is locked..." }
+{ text: "* This door is locked..." },
+{ text: "* A key is required to open this door." }
 ]);
 }
 }

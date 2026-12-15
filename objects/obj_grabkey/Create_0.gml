@@ -1,0 +1,1 @@
+talked = false; // tracks whether THIS visit has already triggered it

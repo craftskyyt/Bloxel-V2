@@ -41,7 +41,7 @@ else
 {
     if (key_select_pressed())
     {
-        audio_play_sound(snd_select, 1, false);
+        // no sound when advancing to the next page or closing the dialogue
         dialogue_next_page();
     }
 }

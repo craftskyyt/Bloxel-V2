@@ -1,12 +1,12 @@
 {
   "$GMObject":"",
-  "%Name":"obj_d3_lockeddoor1",
+  "%Name":"obj_d3_lockeddoor1_keyneed",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_d3_lockeddoor1",
+  "name":"obj_d3_lockeddoor1_keyneed",
   "overriddenProperties":[],
   "parent":{
     "name":"DialogueObj",
@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"CollusionMask",
-    "path":"sprites/CollusionMask/CollusionMask.yy",
+    "name":"DialougeMask",
+    "path":"sprites/DialougeMask/DialougeMask.yy",
   },
   "spriteMaskId":null,
   "visible":false,

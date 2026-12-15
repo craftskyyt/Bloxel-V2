@@ -11,8 +11,8 @@
   "name":"obj_fade",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"FunctionObj",
+    "path":"folders/Objects/FunctionObj.yy",
   },
   "parentObjectId":null,
   "persistent":true,
