@@ -17,5 +17,11 @@ Original game by Toby fox's UNDERTALE/DELTARUNE
 - Tutoriel Team
 - Minecraft, Mojang Studio/Microsoft
 
+<img width="1024" height="177" alt="plAytester-12-15-2026" src="https://github.com/user-attachments/assets/f208c715-6b17-4b9a-93bc-1e7b76349534" />
+
+- oocopteroo (Discord)
+- uchaid2556 (Discord)
+- almond123456 (Discord)
+
 ### THIS GAME IS A FAN GAME OF ORIGINAL GAME MADE BY TOBY FOX - UNDERTALE/DELTARUNE
 Also, game project is fully open source, Feel free to use them!
