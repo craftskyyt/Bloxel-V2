@@ -1,5 +1,5 @@
 ![Bloxel](https://raw.githubusercontent.com/craftskyyt/Bloxel-V2/799a9d261455503655fb19c94b0f988f40f99aae/blOxel-12-15-2026.png)   
-# Bloxel-V2
+# Bloxel V2
 Original game by Toby fox's UNDERTALE/DELTARUNE
 
 ![Bloxel Beta](blOxel-BETA-12-15-2026.png)  
