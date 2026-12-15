@@ -62,29 +62,34 @@ else if (_confirm)
 {
 	audio_play_sound(snd_select, 1, false);
 
-	if (selected == 0) // LOAD SAVE
-	{
-		ini_open("bloxel.ini");
-		if (ini_section_exists("Save1"))
-		{
-			global.load_x = ini_read_real("Save1", "x", 0);
-			global.load_y = ini_read_real("Save1", "y", 0);
-			global.load_facing = ini_read_real("Save1", "facing", 0);
-			global.playtime = ini_read_real("Save1", "time", 0);
-			global.load_pending = true;
-			var _room = ini_read_real("Save1", "room", room);
-			ini_close();
+if (selected == 0) // LOAD SAVE
+{
+    ini_open("bloxel.ini");
+    if (ini_section_exists("Save1"))
+    {
+        global.load_x = ini_read_real("Save1", "x", 0);
+        global.load_y = ini_read_real("Save1", "y", 0);
+        global.load_facing = ini_read_real("Save1", "facing", 0);
+        global.playtime = ini_read_real("Save1", "time", 0);
 
-			menu_open = false;
-			global.paused = false;
-			room_goto(_room);
-		}
-		else
-		{
-			ini_close();
-			message = "No save found!";
-		}
-	}
+        // load collected keys back from the delimited string
+        var _keys_str = ini_read_string("Save1", "keys", "");
+        global.collected_keys = string_to_keys(_keys_str);
+
+        global.load_pending = true;
+        var _room = ini_read_real("Save1", "room", room);
+        ini_close();
+
+        menu_open = false;
+        global.paused = false;
+        room_goto(_room);
+    }
+    else
+    {
+        ini_close();
+        message = "No save found!";
+    }
+}
 	else if (selected == 1) // RESUME
 	{
 		menu_open = false;

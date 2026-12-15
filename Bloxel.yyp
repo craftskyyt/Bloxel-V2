@@ -66,6 +66,7 @@
     {"id":{"name":"obj_testtp_room1","path":"objects/obj_testtp_room1/obj_testtp_room1.yy",},},
     {"id":{"name":"obj_title","path":"objects/obj_title/obj_title.yy",},},
     {"id":{"name":"obj_transition","path":"objects/obj_transition/obj_transition.yy",},},
+    {"id":{"name":"obj_warp_condition","path":"objects/obj_warp_condition/obj_warp_condition.yy",},},
     {"id":{"name":"obj_warp","path":"objects/obj_warp/obj_warp.yy",},},
     {"id":{"name":"rm_papyrus","path":"rooms/rm_papyrus/rm_papyrus.yy",},},
     {"id":{"name":"rm_pprstorage","path":"rooms/rm_pprstorage/rm_pprstorage.yy",},},

@@ -1,5 +1,6 @@
 if (!instance_exists(obj_controller)) instance_create_depth(0, 0, 0, obj_controller);
 if (!instance_exists(obj_dialogue)) instance_create_depth(0, 0, 0, obj_dialogue);
+
 // variables (defaults for a new game)
 global.start_room = rm_underground
 global.start_x = 340
@@ -10,6 +11,8 @@ global.playtime = 0
 global.new_game = false
 global.title_buttons = false
 global.has_save = false
+
+if (!variable_global_exists("collected_keys")) global.collected_keys = []
 
 // control defaults (WASD is primary, Arrow Keys always work too)
 global.upbutton     = ord("W")
@@ -33,6 +36,9 @@ if (file_exists("bloxel.ini"))
 		global.start_y      = ini_read_real("Save1", "y", global.start_y)
 		global.start_facing = ini_read_real("Save1", "facing", global.start_facing)
 		global.playtime     = ini_read_real("Save1", "time", 0)
+
+		var _keys_str = ini_read_string("Save1", "keys", "")
+		global.collected_keys = string_to_keys(_keys_str)
 
 		global.has_save = true
 	}

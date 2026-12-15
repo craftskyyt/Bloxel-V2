@@ -123,3 +123,19 @@ function key_pause_pressed()
 	var _btn = (_pad != -1) ? gamepad_button_check_pressed(_pad, gp_select) : false;
 	return keyboard_check_pressed(vk_escape) || _btn;
 }
+function keys_to_string(_arr)
+{
+	var _str = "";
+	for (var i = 0; i < array_length(_arr); i++)
+	{
+		_str += _arr[i];
+		if (i < array_length(_arr) - 1) _str += "|";
+	}
+	return _str;
+}
+
+function string_to_keys(_str)
+{
+	if (_str == "") return [];
+	return string_split(_str, "|");
+}
