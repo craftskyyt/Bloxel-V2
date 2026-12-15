@@ -10,7 +10,8 @@ Original game by Toby fox's UNDERTALE/DELTARUNE
 - Z - Interact
 - X - Interact 2
 
-## Credits
+![Credits](CreDits-12-15-2026.png)
+
 - Toby fox (Original game, SFX, Sprites)
 - fluffynoelle (Video tutorial, How to make fan game)
 - Tutoriel Team
