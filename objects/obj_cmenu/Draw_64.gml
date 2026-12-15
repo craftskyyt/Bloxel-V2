@@ -1,6 +1,6 @@
 if (!menu_open) exit;
 
-draw_set_font(fnt_ud1);
+draw_set_font(fnt_determination);
 draw_set_halign(fa_left);
 draw_set_valign(fa_middle);
 

@@ -1,6 +1,6 @@
 if (!gui_open) exit;
 
-draw_set_font(fnt_ud1); // change to your font's name
+draw_set_font(fnt_determination); // change to your font's name
 draw_set_valign(fa_middle);
 
 // playtime as minutes:seconds (like 86:58)

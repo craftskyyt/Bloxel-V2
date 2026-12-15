@@ -1,6 +1,6 @@
 if (!menu_open) exit;
 //something
-draw_set_font(fnt_ud1); // change to your font's name
+draw_set_font(fnt_determination); // change to your font's name
 draw_set_halign(fa_left);
 draw_set_valign(fa_middle);
 

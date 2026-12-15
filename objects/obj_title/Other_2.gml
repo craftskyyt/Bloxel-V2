@@ -1,5 +1,5 @@
 if (!instance_exists(obj_controller)) instance_create_depth(0, 0, 0, obj_controller);
-
+if (!instance_exists(obj_dialogue)) instance_create_depth(0, 0, 0, obj_dialogue);
 // variables (defaults for a new game)
 global.start_room = rm_underground
 global.start_x = 340

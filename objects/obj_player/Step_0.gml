@@ -21,12 +21,48 @@ if (key_sprint()){
 xspd = (right_key - left_key) * move_spd
 yspd = (down_key - up_key) * move_spd
 
-// collisions
-if(place_meeting(x + xspd, y, obj_collider)){
-	xspd = 0
+// Horizontal collision
+var count = instance_number(obj_collider);
+
+for (var i = 0; i < count; i++)
+{
+    var wall = instance_find(obj_collider, i);
+
+    if (wall != noone)
+    {
+        var enabled = true;
+
+        if (variable_instance_exists(wall, "can_collide"))
+            enabled = wall.can_collide;
+
+        if (enabled && place_meeting(x + xspd, y, wall))
+        {
+            xspd = 0;
+            break;
+        }
+    }
 }
-if(place_meeting(x, y + yspd, obj_collider)){
-	yspd = 0
+
+// Vertical collision
+count = instance_number(obj_collider);
+
+for (var i = 0; i < count; i++)
+{
+    var wall = instance_find(obj_collider, i);
+
+    if (wall != noone)
+    {
+        var enabled = true;
+
+        if (variable_instance_exists(wall, "can_collide"))
+            enabled = wall.can_collide;
+
+        if (enabled && place_meeting(x, y + yspd, wall))
+        {
+            yspd = 0;
+            break;
+        }
+    }
 }
 
 x += xspd
