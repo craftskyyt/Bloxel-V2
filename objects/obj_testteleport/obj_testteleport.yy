@@ -8,8 +8,8 @@
   "name":"obj_testteleport",
   "overriddenProperties":[],
   "parent":{
-    "name":"FunctionObj",
-    "path":"folders/Objects/FunctionObj.yy",
+    "name":"Test",
+    "path":"folders/Objects/FunctionObj/Gameplay/Test.yy",
   },
   "parentObjectId":null,
   "persistent":false,

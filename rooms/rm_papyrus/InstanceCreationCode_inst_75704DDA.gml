@@ -4,4 +4,5 @@ target_x = 340;
 target_y = 320;
 facing = 3
 
-locked_line1 = "* A key is required.";
+locked_line1 = "* The door is locked.";
+locked_line2 = "* A key is required.";

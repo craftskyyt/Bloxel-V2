@@ -10,8 +10,8 @@
   "name":"obj_save",
   "overriddenProperties":[],
   "parent":{
-    "name":"FunctionObj",
-    "path":"folders/Objects/FunctionObj.yy",
+    "name":"MiscObj",
+    "path":"folders/Objects/MiscObj.yy",
   },
   "parentObjectId":null,
   "persistent":false,

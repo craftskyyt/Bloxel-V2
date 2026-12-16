@@ -9,8 +9,8 @@
   "name":"obj_grabkey",
   "overriddenProperties":[],
   "parent":{
-    "name":"FunctionObj",
-    "path":"folders/Objects/FunctionObj.yy",
+    "name":"Gameplay",
+    "path":"folders/Objects/FunctionObj/Gameplay.yy",
   },
   "parentObjectId":null,
   "persistent":false,
