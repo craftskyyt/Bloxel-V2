@@ -21,48 +21,52 @@ if (key_sprint()){
 xspd = (right_key - left_key) * move_spd
 yspd = (down_key - up_key) * move_spd
 
-// Horizontal collision
-var count = instance_number(obj_collider);
-
-for (var i = 0; i < count; i++)
+// collisions (skipped entirely when noclip is on)
+if (!(variable_global_exists("noclip") && global.noclip))
 {
-    var wall = instance_find(obj_collider, i);
+	// Horizontal collision
+	var count = instance_number(obj_collider);
 
-    if (wall != noone)
-    {
-        var enabled = true;
+	for (var i = 0; i < count; i++)
+	{
+	    var wall = instance_find(obj_collider, i);
 
-        if (variable_instance_exists(wall, "can_collide"))
-            enabled = wall.can_collide;
+	    if (wall != noone)
+	    {
+	        var enabled = true;
 
-        if (enabled && place_meeting(x + xspd, y, wall))
-        {
-            xspd = 0;
-            break;
-        }
-    }
-}
+	        if (variable_instance_exists(wall, "can_collide"))
+	            enabled = wall.can_collide;
 
-// Vertical collision
-count = instance_number(obj_collider);
+	        if (enabled && place_meeting(x + xspd, y, wall))
+	        {
+	            xspd = 0;
+	            break;
+	        }
+	    }
+	}
 
-for (var i = 0; i < count; i++)
-{
-    var wall = instance_find(obj_collider, i);
+	// Vertical collision
+	count = instance_number(obj_collider);
 
-    if (wall != noone)
-    {
-        var enabled = true;
+	for (var i = 0; i < count; i++)
+	{
+	    var wall = instance_find(obj_collider, i);
 
-        if (variable_instance_exists(wall, "can_collide"))
-            enabled = wall.can_collide;
+	    if (wall != noone)
+	    {
+	        var enabled = true;
 
-        if (enabled && place_meeting(x, y + yspd, wall))
-        {
-            yspd = 0;
-            break;
-        }
-    }
+	        if (variable_instance_exists(wall, "can_collide"))
+	            enabled = wall.can_collide;
+
+	        if (enabled && place_meeting(x, y + yspd, wall))
+	        {
+	            yspd = 0;
+	            break;
+	        }
+	    }
+	}
 }
 
 x += xspd

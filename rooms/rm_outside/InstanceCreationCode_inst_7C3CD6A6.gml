@@ -1,7 +1,7 @@
-target_x = 220
-target_y = 205
+target_x = 64
+target_y = 681
 target_room = rm_outside_town
-facing = 0
+facing = 1
 
 // 0 = right
 // 1 = left

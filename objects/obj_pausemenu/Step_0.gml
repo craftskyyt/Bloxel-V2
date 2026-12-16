@@ -72,17 +72,26 @@ if (selected == 0) // LOAD SAVE
         global.load_facing = ini_read_real("Save1", "facing", 0);
         global.playtime = ini_read_real("Save1", "time", 0);
 
-        // load collected keys back from the delimited string
         var _keys_str = ini_read_string("Save1", "keys", "");
         global.collected_keys = string_to_keys(_keys_str);
 
+        // read room by NAME and convert back to an index safely
+        var _room_name = ini_read_string("Save1", "room", room_get_name(room));
+        var _room_index = asset_get_index(_room_name);
+
+        if (_room_index == -1 || !room_exists(_room_index))
+        {
+            // the saved room no longer exists (renamed/deleted) — fall back safely
+            _room_index = rm_underground;
+            message = "Save room missing, placed you at a safe spot.";
+        }
+
         global.load_pending = true;
-        var _room = ini_read_real("Save1", "room", room);
         ini_close();
 
         menu_open = false;
         global.paused = false;
-        room_goto(_room);
+        room_goto(_room_index);
     }
     else
     {

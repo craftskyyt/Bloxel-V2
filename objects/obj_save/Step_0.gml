@@ -35,23 +35,22 @@ if (state == 0)
 	else if (_confirm)
 	{
 		if (sel == 0) // Save
-{
-    ini_open("bloxel.ini");
-    ini_write_real("Save1", "room", room);
-    ini_write_real("Save1", "x", obj_player.x);
-    ini_write_real("Save1", "y", obj_player.y);
-    ini_write_real("Save1", "facing", obj_player.facing_direction);
-    ini_write_real("Save1", "time", global.playtime);
+		{
+			ini_open("bloxel.ini");
+			ini_write_string("Save1", "room", room_get_name(room));   // NAME, not index
+			ini_write_real("Save1", "x", obj_player.x);
+			ini_write_real("Save1", "y", obj_player.y);
+			ini_write_real("Save1", "facing", obj_player.facing_direction);
+			ini_write_real("Save1", "time", global.playtime);
 
-    // save collected keys as a plain delimited string (no quotes/JSON)
-    if (!variable_global_exists("collected_keys")) global.collected_keys = [];
-    ini_write_string("Save1", "keys", keys_to_string(global.collected_keys));
+			if (!variable_global_exists("collected_keys")) global.collected_keys = [];
+			ini_write_string("Save1", "keys", keys_to_string(global.collected_keys));
 
-    ini_close();
+			ini_close();
 
-    audio_play_sound(snd_save, 1, false);
-    state = 1;
-}
+			audio_play_sound(snd_save, 1, false);
+			state = 1;
+		}
 		else // Return
 		{
 			audio_play_sound(snd_select, 1, false);

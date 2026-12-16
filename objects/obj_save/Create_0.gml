@@ -13,7 +13,8 @@ var _names = {
     rm_test1:        "Test Room 1",
     rm_test2:        "Test Room 2",
 	rm_pprstorage: "Papyrus's Storage room",
-	rm_outside: "Outside"
+	rm_outside: "Outside",
+	rm_outside_town: "Snowdin"
 };
 
 var _key = room_get_name(room);
