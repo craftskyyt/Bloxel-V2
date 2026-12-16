@@ -34,6 +34,7 @@
   ],
   "ForcedPrefabProjectReferences":[
     {"link":"io.gamemaker.gm_filter_tintfilter-1.0.0","name":"io.gamemaker.gm_filter_tintfilter-1.0.0","path":"io.gamemaker.gm_filter_tintfilter-1.0.0.yyp",},
+    {"link":"io.gamemaker.gm_filter_old_film-1.0.0","name":"io.gamemaker.gm_filter_old_film-1.0.0","path":"io.gamemaker.gm_filter_old_film-1.0.0.yyp",},
   ],
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"monsterfriendback.otf","CopyToMask":-1,"filePath":"datafiles","name":"monsterfriendback.otf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
@@ -56,6 +57,7 @@
     {"id":{"name":"obj_d1_oldsign","path":"objects/obj_d1_oldsign/obj_d1_oldsign.yy",},},
     {"id":{"name":"obj_d2_piratebanner","path":"objects/obj_d2_piratebanner/obj_d2_piratebanner.yy",},},
     {"id":{"name":"obj_d3_lockeddoor1_keyneed","path":"objects/obj_d3_lockeddoor1_keyneed/obj_d3_lockeddoor1_keyneed.yy",},},
+    {"id":{"name":"obj_d4_chestnothing","path":"objects/obj_d4_chestnothing/obj_d4_chestnothing.yy",},},
     {"id":{"name":"obj_dialogue","path":"objects/obj_dialogue/obj_dialogue.yy",},},
     {"id":{"name":"obj_easteregg_howdidyougetout","path":"objects/obj_easteregg_howdidyougetout/obj_easteregg_howdidyougetout.yy",},},
     {"id":{"name":"obj_fade","path":"objects/obj_fade/obj_fade.yy",},},
@@ -70,6 +72,7 @@
     {"id":{"name":"obj_transition","path":"objects/obj_transition/obj_transition.yy",},},
     {"id":{"name":"obj_warp_condition","path":"objects/obj_warp_condition/obj_warp_condition.yy",},},
     {"id":{"name":"obj_warp","path":"objects/obj_warp/obj_warp.yy",},},
+    {"id":{"name":"rm_outside","path":"rooms/rm_outside/rm_outside.yy",},},
     {"id":{"name":"rm_papyrus","path":"rooms/rm_papyrus/rm_papyrus.yy",},},
     {"id":{"name":"rm_pprstorage","path":"rooms/rm_pprstorage/rm_pprstorage.yy",},},
     {"id":{"name":"rm_template","path":"rooms/rm_template/rm_template.yy",},},
@@ -129,6 +132,7 @@
     {"roomId":{"name":"rm_test2","path":"rooms/rm_test2/rm_test2.yy",},},
     {"roomId":{"name":"rm_papyrus","path":"rooms/rm_papyrus/rm_papyrus.yy",},},
     {"roomId":{"name":"rm_pprstorage","path":"rooms/rm_pprstorage/rm_pprstorage.yy",},},
+    {"roomId":{"name":"rm_outside","path":"rooms/rm_outside/rm_outside.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

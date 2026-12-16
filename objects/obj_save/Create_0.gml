@@ -12,7 +12,8 @@ var _names = {
     rm_template:     "Template Room",
     rm_test1:        "Test Room 1",
     rm_test2:        "Test Room 2",
-	rm_pprstorage: "Papyrus's Storage room"
+	rm_pprstorage: "Papyrus's Storage room",
+	rm_outside: "Outside"
 };
 
 var _key = room_get_name(room);
