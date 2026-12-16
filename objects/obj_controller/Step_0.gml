@@ -29,3 +29,9 @@ if (_sprint_down && !sprint_btn_was_down)
 }
 
 sprint_btn_was_down = _sprint_down;
+
+// toggle fullscreen with F4
+if (keyboard_check_pressed(vk_f4))
+{
+	window_set_fullscreen(!window_get_fullscreen());
+}

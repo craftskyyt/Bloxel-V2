@@ -72,6 +72,7 @@ if (key_select_pressed() && !started)
 		global.start_facing = 2;
 		global.playtime = 0;
 		global.has_save = false;
+		global.collected_keys = [];   // clear collected keys on reset
 
 		room_restart();
 	}
